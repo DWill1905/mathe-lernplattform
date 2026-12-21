@@ -36,9 +36,9 @@ import {
   type Puzzle,
 } from "../bilder.js";
 import { BONUS_JUBEL, JUBEL_ARTEN, raeumeJubel, waehleJubel, zeigeJubel } from "../jubel.js";
-import { normalisiere, rechnungPasst } from "../antwort.js";
+import { haltZusammen, normalisiere, rechnungPasst } from "../antwort.js";
 import { euleFuerQuote, euleSvg } from "../eule.js";
-import { bucheDenkfehler, erkenneDenkfehler, eulenSatz } from "../denkfehler.js";
+import { bucheDenkfehler, frageDerEule } from "../denkfehler.js";
 import { gleicheAb } from "../sync.js";
 import { ladeFortschritt, merkeGestellteAufgaben, speichereFortschritt } from "../state.js";
 import { STICKER_ANZAHL, sammelbild, stickerBild, sticker as stickerZu } from "../sammelbild.js";
@@ -1021,10 +1021,11 @@ function rueckmeldung(ziel: HTMLElement, sitzung: Sitzung, schritt: Schritt): HT
         );
   }
 
-  // Im Rechenmeister läuft die Uhr, bei der Hilfsaufgabe wird nicht nachgefragt.
   const aufgabe = sitzung.eintraege[sitzung.index]!.aufgabe;
-  const denkfehler =
-    inVorstufe || sitzung.meister ? null : erkenneDenkfehler(aufgabe, sitzung.eingabe);
+  const frage = frageDerEule(aufgabe, sitzung.eingabe, {
+    meister: sitzung.meister,
+    vorstufe: inVorstufe,
+  });
 
   const kasten = el(
     "div",
@@ -1039,18 +1040,22 @@ function rueckmeldung(ziel: HTMLElement, sitzung: Sitzung, schritt: Schritt): HT
         text:
           schritt.antwortfeld.art === "mauer"
             ? "Schau dir die roten Steine an – dort steht die richtige Zahl."
-            : `Richtig ist: ${schritt.loesung}`,
+            : // Fragt die Eule nach, ist die Aufgabe oft schon aus dem Bild
+              // gerollt – dann steht die ganze Rechnung da.
+              haltZusammen(
+                `Richtig ist: ${frage ? `${schritt.rechnung} ` : ""}${schritt.loesung}`
+              ),
       })
     ),
-    denkfehler
+    frage
       ? el(
           "div",
           { class: "eulen-frage" },
           el("div", { class: "eulen-frage-eule" }, svgBild(euleSvg("mutmacht"), "")),
-          el("p", { text: eulenSatz(aufgabe, denkfehler) })
+          el("p", { text: haltZusammen(frage) })
         )
       : null,
-    schritt.erklaerung ? el("p", { class: "rueckmeldung-weg", text: schritt.erklaerung }) : null,
+    schritt.erklaerung ? el("p", { class: "rueckmeldung-weg", text: haltZusammen(schritt.erklaerung) }) : null,
     el("button", {
       class: "knopf knopf-gross",
       type: "button",

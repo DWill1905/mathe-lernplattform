@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DENKFEHLER, bucheDenkfehler, erkenneDenkfehler, eulenSatz, moeglicheDenkfehler } from "../js/denkfehler.js";
+import { DENKFEHLER, DENKFEHLER_MAX, bucheDenkfehler, elternBefunde, frageDerEule, erkenneDenkfehler, eulenSatz, moeglicheDenkfehler } from "../js/denkfehler.js";
 import { plusminus } from "../js/tasks/zahlen.js";
 import { mulberry32 } from "../js/random.js";
 import "./setup.js";
+import { haltZusammen } from "../js/antwort.js";
 import { pruefeFortschritt } from "../js/state.js";
 import { verschmelze } from "../js/sync.js";
 
@@ -56,13 +57,16 @@ test("jede Rechnung in den Sätzen stimmt und gehört zur Aufgabe", () => {
             assert.equal(Number(x) + Number(y), Number(ergebnis), satz);
           }
           if (art === "einer-vertauscht") {
-            assert.ok(satz.includes(`du ${b % 10} − ${a % 10} gerechnet`), satz);
+            assert.ok(satz.includes(`du vielleicht ${b % 10} − ${a % 10} gerechnet`), satz);
             assert.ok(satz.includes(`aber ${a % 10} − ${b % 10}.`), satz);
+          }
+          if (art === "zehner-vergessen" && z === "−") {
+            assert.ok(satz.includes(`Für ${a % 10} − ${b % 10} brauchst`), satz);
           }
           if (art.endsWith("-statt-minus") || art.endsWith("-statt-plus")) {
             assert.ok(satz.includes(`${a} ${z} ${b}.`), satz);
           }
-          assert.ok(satz.includes("Kann es sein") && !/falsch/i.test(satz), satz);
+          assert.ok(/Kann es sein|Hast du vielleicht/.test(satz) && !/falsch/i.test(satz), satz);
         }
       }
     }
@@ -95,16 +99,33 @@ test("echte Aufgaben aus dem Generator werden gelesen", () => {
   );
 });
 
-test("Bilanz: hoch beim erkannten Fehler, runter bei richtigen Antworten", () => {
+test("Bilanz: dreimal reicht für die Eltern, richtige Antworten räumen wieder ab", () => {
   const bilanz = {};
   const a = aufgabe(43, "−", 15);
-  for (let i = 0; i < 3; i++) bucheDenkfehler(bilanz, a, "32", false);
-  bucheDenkfehler(bilanz, a, "99", false); // unklar: zählt nicht
-  assert.deepEqual(bilanz, { "einer-vertauscht": 3 });
-  bucheDenkfehler(bilanz, aufgabe(48, "−", 15), "33", true); // ohne Übergang: kein Abbau
-  assert.equal(bilanz["einer-vertauscht"], 3);
-  bucheDenkfehler(bilanz, a, "28", true);
-  assert.equal(bilanz["einer-vertauscht"], 2);
+  const falsch = () => bucheDenkfehler(bilanz, a, "32", false);
+  const richtig = (x = a, l = "28") => bucheDenkfehler(bilanz, x, l, true);
+  falsch();
+  falsch();
+  assert.deepEqual(elternBefunde(bilanz), []);
+  richtig();
+  richtig();
+  falsch();
+  assert.deepEqual(elternBefunde(bilanz), ["einer-vertauscht"]);
+  richtig(aufgabe(48, "−", 15), "33"); // ohne Übergang: kein Abbau
+  // Zwei Erklärungen für 35: Dort hätte sich nichts zeigen können, also auch kein Abbau.
+  richtig(aufgabe(43, "−", 18), "25");
+  assert.equal(bilanz["einer-vertauscht"], 7);
+  richtig();
+  assert.deepEqual(elternBefunde(bilanz), []);
+  for (let i = 0; i < 20; i++) falsch();
+  assert.equal(bilanz["einer-vertauscht"], DENKFEHLER_MAX);
+});
+
+test("keine Frage im Rechenmeister und bei der Hilfsaufgabe", () => {
+  const a = aufgabe(43, "−", 15);
+  assert.match(frageDerEule(a, "32", { meister: false, vorstufe: false }), /5 − 3/);
+  assert.equal(frageDerEule(a, "32", { meister: true, vorstufe: false }), null);
+  assert.equal(frageDerEule(a, "32", { meister: false, vorstufe: true }), null);
 });
 
 test("Spielstand: nur bekannte Arten mit sinnvoller Zahl überleben das Laden und den Abgleich", () => {
@@ -115,4 +136,11 @@ test("Spielstand: nur bekannte Arten mit sinnvoller Zahl überleben das Laden un
   const alt = pruefeFortschritt({ letzterTag: "2026-01-01" });
   const neu = { ...geprueft, letzterTag: "2026-12-21" };
   assert.deepEqual(verschmelze(alt, neu).denkfehler, { "um-eins": 4 });
+});
+
+test("Rechnungen werden nicht am Zeilenende getrennt", () => {
+  assert.equal(
+    haltZusammen("Dann: 65 − 5 = 60, 60 − 1 = 59."),
+    "Dann: 65\u00a0−\u00a05\u00a0=\u00a060, 60\u00a0−\u00a01\u00a0=\u00a059."
+  );
 });

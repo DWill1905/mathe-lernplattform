@@ -4,6 +4,13 @@
  * Funktion und ließ sich gar nicht prüfen.
  */
 /** Groß-/Kleinschreibung und Leerzeichen entscheiden nie über richtig/falsch. */
+/**
+ * Schützt die Leerzeichen innerhalb einer Rechnung, damit „60 − 1 = 59“ am
+ * Handy nicht über zwei Zeilen läuft.
+ */
+export function haltZusammen(text) {
+    return text.replace(/(\d) ([+−·:=]) (?=\d)/g, "$1\u00a0$2\u00a0");
+}
 export function normalisiere(wert) {
     return wert.trim().replace(/\s+/g, " ").toLowerCase();
 }

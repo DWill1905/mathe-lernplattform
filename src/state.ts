@@ -8,7 +8,7 @@
  * Anwendung dauerhaft lahmlegen.
  */
 
-import { DENKFEHLER } from "./denkfehler.js";
+import { DENKFEHLER, DENKFEHLER_MAX } from "./denkfehler.js";
 import { RICHTIGE_PRO_STICKER, istStickerNummer } from "./sammelbild.js";
 import { THEMEN, istThemaId } from "./topics.js";
 import type { Fortschritt, Stufe, ThemaFortschritt, ThemaId } from "./types.js";
@@ -178,7 +178,7 @@ export function pruefeFortschritt(roh: unknown): Fortschritt {
   const rohDenkfehler = (daten["denkfehler"] ?? {}) as Record<string, unknown>;
   const denkfehler: Record<string, number> = {};
   for (const art of DENKFEHLER) {
-    const anzahl = ganzeZahl(rohDenkfehler[art], 1, MAX_PUNKTE, 0);
+    const anzahl = ganzeZahl(rohDenkfehler[art], 1, DENKFEHLER_MAX, 0);
     if (anzahl > 0) denkfehler[art] = anzahl;
   }
 

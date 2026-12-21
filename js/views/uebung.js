@@ -16,9 +16,9 @@ import { ERFOLGE, bucheRichtigeFuerSticker, loeseStickerEin, lobText, schwerpunk
 import { mulberry32, zufallsSeed } from "../random.js";
 import { PUZZLE_TEILE, puzzleBild, puzzleStaende, waehleMotiv, } from "../bilder.js";
 import { BONUS_JUBEL, JUBEL_ARTEN, raeumeJubel, waehleJubel, zeigeJubel } from "../jubel.js";
-import { normalisiere, rechnungPasst } from "../antwort.js";
+import { haltZusammen, normalisiere, rechnungPasst } from "../antwort.js";
 import { euleFuerQuote, euleSvg } from "../eule.js";
-import { bucheDenkfehler, erkenneDenkfehler, eulenSatz } from "../denkfehler.js";
+import { bucheDenkfehler, frageDerEule } from "../denkfehler.js";
 import { gleicheAb } from "../sync.js";
 import { ladeFortschritt, merkeGestellteAufgaben, speichereFortschritt } from "../state.js";
 import { STICKER_ANZAHL, sammelbild, stickerBild, sticker as stickerZu } from "../sammelbild.js";
@@ -722,19 +722,23 @@ function rueckmeldung(ziel, sitzung, schritt) {
             ? el("div", { class: "rueckmeldung rueckmeldung-pferd", role: "status" }, icon("pferd", "pferd"), el("span", { text: "Richtig! Ein Pferd für dich." }))
             : el("div", { class: "rueckmeldung rueckmeldung-richtig", role: "status" }, icon("haken", "rueckmeldung-symbol"), el("span", { text: "Richtig!" }));
     }
-    // Im Rechenmeister läuft die Uhr, bei der Hilfsaufgabe wird nicht nachgefragt.
     const aufgabe = sitzung.eintraege[sitzung.index].aufgabe;
-    const denkfehler = inVorstufe || sitzung.meister ? null : erkenneDenkfehler(aufgabe, sitzung.eingabe);
+    const frage = frageDerEule(aufgabe, sitzung.eingabe, {
+        meister: sitzung.meister,
+        vorstufe: inVorstufe,
+    });
     const kasten = el("div", { class: "rueckmeldung rueckmeldung-falsch", role: "status", tabindex: "-1" }, el("p", { class: "rueckmeldung-zeile" }, icon("gedanke", "rueckmeldung-symbol"), 
     // Bei der Mauer stünde hier eine nackte Zahlenliste. Die richtigen Werte
     // stehen dort schon IN den falsch gefüllten Steinen.
     el("span", {
         text: schritt.antwortfeld.art === "mauer"
             ? "Schau dir die roten Steine an – dort steht die richtige Zahl."
-            : `Richtig ist: ${schritt.loesung}`,
-    })), denkfehler
-        ? el("div", { class: "eulen-frage" }, el("div", { class: "eulen-frage-eule" }, svgBild(euleSvg("mutmacht"), "")), el("p", { text: eulenSatz(aufgabe, denkfehler) }))
-        : null, schritt.erklaerung ? el("p", { class: "rueckmeldung-weg", text: schritt.erklaerung }) : null, el("button", {
+            : // Fragt die Eule nach, ist die Aufgabe oft schon aus dem Bild
+                // gerollt – dann steht die ganze Rechnung da.
+                haltZusammen(`Richtig ist: ${frage ? `${schritt.rechnung} ` : ""}${schritt.loesung}`),
+    })), frage
+        ? el("div", { class: "eulen-frage" }, el("div", { class: "eulen-frage-eule" }, svgBild(euleSvg("mutmacht"), "")), el("p", { text: haltZusammen(frage) }))
+        : null, schritt.erklaerung ? el("p", { class: "rueckmeldung-weg", text: haltZusammen(schritt.erklaerung) }) : null, el("button", {
         class: "knopf knopf-gross",
         type: "button",
         text: inVorstufe ? "Weiter zur Aufgabe" : "Weiter",

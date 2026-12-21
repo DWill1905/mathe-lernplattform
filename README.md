@@ -5,6 +5,10 @@ Eine interaktive, komplett kostenlose Lernplattform für Mathematik in der
 keine Werbung, kein Tracking. Der gesamte Lernstand bleibt im `localStorage`
 des Geräts.
 
+**Die Eule fragt nach.** Passt bei Plus oder Minus genau ein typischer
+Denkfehler zur falschen Zahl, fragt die Eule danach; kommt er öfter vor, steht
+er in einem Satz im Elternbereich.
+
 ## Schwerpunkt: das Übungsheft
 
 Die Plattform richtet sich nach dem Übungsheft der 2. Klasse, mit dem das Kind

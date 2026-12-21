@@ -17,8 +17,21 @@ export const DENKFEHLER = [
 
 export type Denkfehler = (typeof DENKFEHLER)[number];
 
-/** Ab so vielen Malen steht der Befund im Elternbereich. */
-export const DENKFEHLER_AB = 3;
+/*
+ * Die Bilanz zählt Punkte, nicht Male: Ein erkannter Fehler bringt 3, eine
+ * richtige Antwort nimmt 1. Mit 1 gegen 1 wäre „um eins“ nie im
+ * Elternbereich angekommen, weil jede richtige Rechnung es wieder löschte.
+ * Ab 7 heißt: dreimal, auch mit bis zu zwei richtigen Antworten dazwischen.
+ * Der Deckel sorgt dafür, dass ein überwundener Fehler bald verschwindet.
+ */
+const PUNKTE_JE_FEHLER = 3;
+export const DENKFEHLER_AB = 7;
+export const DENKFEHLER_MAX = 15;
+
+/** Die Arten, die oft genug vorkamen, um im Elternbereich zu stehen. */
+export function elternBefunde(bilanz: Readonly<Record<string, number>>): Denkfehler[] {
+  return DENKFEHLER.filter((art) => (bilanz[art] ?? 0) >= DENKFEHLER_AB);
+}
 
 export const ELTERN_SAETZE: Readonly<Record<Denkfehler, string>> = {
   "einer-vertauscht": "Bei den Einern wird beim Minusrechnen oft getauscht (5 − 3 statt 3 − 5).",
@@ -86,6 +99,20 @@ export function erkenneDenkfehler(
   return passend.length === 1 ? passend[0]! : null;
 }
 
+/**
+ * Was die Eule das Kind nach einer falschen Antwort fragt – oder `null`.
+ * Im Rechenmeister läuft die Uhr, bei der Hilfsaufgabe wird nicht nachgefragt.
+ */
+export function frageDerEule(
+  aufgabe: Pick<Aufgabe, "typ" | "rechnung">,
+  antwort: string,
+  lage: { meister: boolean; vorstufe: boolean }
+): string | null {
+  if (lage.meister || lage.vorstufe) return null;
+  const art = erkenneDenkfehler(aufgabe, antwort);
+  return art ? eulenSatz(aufgabe, art) : null;
+}
+
 /** Die Frage der Eule. Die Aufgabe muss zur erkannten Art passen. */
 export function eulenSatz(aufgabe: Pick<Aufgabe, "typ" | "rechnung">, art: Denkfehler): string {
   const { a, plus, b } = lies(aufgabe)!;
@@ -93,7 +120,7 @@ export function eulenSatz(aufgabe: Pick<Aufgabe, "typ" | "rechnung">, art: Denkf
   const einerB = b % 10;
   switch (art) {
     case "einer-vertauscht":
-      return `Kann es sein, dass du ${einerB} − ${einerA} gerechnet hast? Bei den Einern steht aber ${einerA} − ${einerB}. Dafür brauchst du einen Zehner.`;
+      return `Hast du vielleicht ${einerB} − ${einerA} gerechnet? Bei den Einern steht aber ${einerA} − ${einerB}.`;
     case "zehner-vergessen":
       return plus
         ? `Kann es sein, dass dir ein Zehner fehlt? ${einerA} + ${einerB} = ${einerA + einerB}, da steckt noch ein Zehner drin.`
@@ -109,7 +136,8 @@ export function eulenSatz(aufgabe: Pick<Aufgabe, "typ" | "rechnung">, art: Denkf
 
 /**
  * Schreibt die Denkfehler-Bilanz fort: Ein erkannter Fehler zählt hoch, eine
- * richtige Antwort baut jede Art ab, die bei dieser Aufgabe möglich gewesen wäre.
+ * richtige Antwort baut ab – aber nur die Arten, die sich bei dieser Aufgabe
+ * auch eindeutig hätten zeigen können.
  */
 export function bucheDenkfehler(
   bilanz: Record<string, number>,
@@ -119,10 +147,14 @@ export function bucheDenkfehler(
 ): void {
   if (!richtig) {
     const art = erkenneDenkfehler(aufgabe, antwort);
-    if (art) bilanz[art] = (bilanz[art] ?? 0) + 1;
+    if (art) bilanz[art] = Math.min(DENKFEHLER_MAX, (bilanz[art] ?? 0) + PUNKTE_JE_FEHLER);
     return;
   }
+  const rechnung = lies(aufgabe);
+  if (!rechnung) return;
+  const zahlen = fehlerzahlen(rechnung);
   for (const art of moeglicheDenkfehler(aufgabe)) {
+    if (!zahlen[art]!.some((zahl) => erkenneDenkfehler(aufgabe, String(zahl)) === art)) continue;
     const stand = (bilanz[art] ?? 0) - 1;
     if (stand > 0) bilanz[art] = stand;
     else delete bilanz[art];

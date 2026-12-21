@@ -4,7 +4,8 @@
  */
 
 import { el } from "../dom.js";
-import { DENKFEHLER, DENKFEHLER_AB, ELTERN_SAETZE } from "../denkfehler.js";
+import { haltZusammen } from "../antwort.js";
+import { ELTERN_SAETZE, elternBefunde } from "../denkfehler.js";
 import { SCHWERPUNKT_AB, TEMPO_AB, muehsameTypen, schwerpunkte } from "../gamification.js";
 import { ladeFortschritt, setzeZurueck, speichereFortschritt } from "../state.js";
 import {
@@ -246,10 +247,10 @@ function fehlerkarte(fehler: Record<string, number>): HTMLElement {
 
 /** Erscheint erst, wenn ein Denkfehler mehrmals eindeutig erkannt wurde. */
 function denkfehlerkarte(bilanz: Record<string, number>): HTMLElement[] {
-  const befunde = DENKFEHLER.filter((art) => (bilanz[art] ?? 0) >= DENKFEHLER_AB);
+  const befunde = elternBefunde(bilanz);
   if (befunde.length === 0) return [];
   const liste = el("ul", { class: "liste" });
-  for (const art of befunde) liste.appendChild(el("li", { text: ELTERN_SAETZE[art] }));
+  for (const art of befunde) liste.appendChild(el("li", { text: haltZusammen(ELTERN_SAETZE[art]) }));
   return [
     el(
       "section",

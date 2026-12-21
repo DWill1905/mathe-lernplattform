@@ -7,7 +7,7 @@
  * manipulierter Wert (etwa Stufe 99 oder ein Text in einem Zahlenfeld) die
  * Anwendung dauerhaft lahmlegen.
  */
-import { DENKFEHLER } from "./denkfehler.js";
+import { DENKFEHLER, DENKFEHLER_MAX } from "./denkfehler.js";
 import { RICHTIGE_PRO_STICKER, istStickerNummer } from "./sammelbild.js";
 import { THEMEN, istThemaId } from "./topics.js";
 const SCHLUESSEL = "mathe2:fortschritt";
@@ -165,7 +165,7 @@ export function pruefeFortschritt(roh) {
     const rohDenkfehler = (daten["denkfehler"] ?? {});
     const denkfehler = {};
     for (const art of DENKFEHLER) {
-        const anzahl = ganzeZahl(rohDenkfehler[art], 1, MAX_PUNKTE, 0);
+        const anzahl = ganzeZahl(rohDenkfehler[art], 1, DENKFEHLER_MAX, 0);
         if (anzahl > 0)
             denkfehler[art] = anzahl;
     }

@@ -11,8 +11,9 @@ folgen [Semantic Versioning](https://semver.org/lang/de/).
 **Die Eule fragt nach dem Denkfehler.** Passt bei einer Plus- oder
 Minusaufgabe genau EINE typische Fehlerart zur falschen Zahl (Einer
 vertauscht, Zehner vergessen, um eins verzählt, plus statt minus und
-umgekehrt), fragt die Eule unter „Richtig ist“ nach: „Kann es sein, dass du
-5 − 3 gerechnet hast? …“. Passen zwei oder keine, bleibt alles wie bisher.
+umgekehrt), fragt die Eule unter „Richtig ist“ nach: „Hast du vielleicht
+5 − 3 gerechnet? …“ und zeigt dazu die ganze Rechnung. Rechnungen in der
+Rückmeldung brechen nicht mehr am Zeilenende um. Passen zwei oder keine, bleibt alles wie bisher.
 Im Elternbereich steht der Befund ab dreimal in einem Satz; richtige Antworten
 bauen ihn ab. Im Rechenmeister und bei der Hilfsaufgabe fragt die Eule nicht.
 
