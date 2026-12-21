@@ -126,6 +126,11 @@ export interface Fortschritt {
   /** Aufgabentyp → Anzahl Fehler, für den Elternbereich. */
   fehler: Record<string, number>;
   /**
+   * Denkfehler-Art → wie oft die Eule sie eindeutig erkannt hat
+   * (`denkfehler.ts`). Ein Saldo wie `fehler`: Richtige Antworten bauen ihn ab.
+   */
+  denkfehler: Record<string, number>;
+  /**
    * Aufgabentyp → geglättete Antwortzeit RICHTIGER Antworten in Sekunden und
    * wie viele Messungen eingeflossen sind. Sagt, was nur mühsam richtig ist –
    * der Elternbereich zeigt es, und die Schwerpunkt-Wiederholung nutzt es.

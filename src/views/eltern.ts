@@ -4,6 +4,7 @@
  */
 
 import { el } from "../dom.js";
+import { DENKFEHLER, DENKFEHLER_AB, ELTERN_SAETZE } from "../denkfehler.js";
 import { SCHWERPUNKT_AB, TEMPO_AB, muehsameTypen, schwerpunkte } from "../gamification.js";
 import { ladeFortschritt, setzeZurueck, speichereFortschritt } from "../state.js";
 import {
@@ -161,6 +162,7 @@ export const zeige: RouteHandler = (ziel) => {
     einleitung,
     uebersicht,
     fehlerkarte(fortschritt.fehler),
+    ...denkfehlerkarte(fortschritt.denkfehler),
     tempokarte(fortschritt),
     abgleichKarte(ziel),
     einstellungen(fortschritt.name)
@@ -240,6 +242,26 @@ function fehlerkarte(fehler: Record<string, number>): HTMLElement {
     liste
   );
   return karte;
+}
+
+/** Erscheint erst, wenn ein Denkfehler mehrmals eindeutig erkannt wurde. */
+function denkfehlerkarte(bilanz: Record<string, number>): HTMLElement[] {
+  const befunde = DENKFEHLER.filter((art) => (bilanz[art] ?? 0) >= DENKFEHLER_AB);
+  if (befunde.length === 0) return [];
+  const liste = el("ul", { class: "liste" });
+  for (const art of befunde) liste.appendChild(el("li", { text: ELTERN_SAETZE[art] }));
+  return [
+    el(
+      "section",
+      { class: "karte" },
+      el("h2", { class: "abschnitt-titel", text: "Was die Eule bemerkt hat" }),
+      liste,
+      el("p", {
+        class: "hinweis",
+        text: "Die Eule schließt das aus den falschen Ergebnissen – sicher ist es nicht. Richtige Antworten räumen den Hinweis wieder weg.",
+      })
+    ),
+  ];
 }
 
 /**

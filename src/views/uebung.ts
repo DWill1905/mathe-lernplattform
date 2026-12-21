@@ -38,6 +38,7 @@ import {
 import { BONUS_JUBEL, JUBEL_ARTEN, raeumeJubel, waehleJubel, zeigeJubel } from "../jubel.js";
 import { normalisiere, rechnungPasst } from "../antwort.js";
 import { euleFuerQuote, euleSvg } from "../eule.js";
+import { bucheDenkfehler, erkenneDenkfehler, eulenSatz } from "../denkfehler.js";
 import { gleicheAb } from "../sync.js";
 import { ladeFortschritt, merkeGestellteAufgaben, speichereFortschritt } from "../state.js";
 import { STICKER_ANZAHL, sammelbild, stickerBild, sticker as stickerZu } from "../sammelbild.js";
@@ -1020,6 +1021,11 @@ function rueckmeldung(ziel: HTMLElement, sitzung: Sitzung, schritt: Schritt): HT
         );
   }
 
+  // Im Rechenmeister läuft die Uhr, bei der Hilfsaufgabe wird nicht nachgefragt.
+  const aufgabe = sitzung.eintraege[sitzung.index]!.aufgabe;
+  const denkfehler =
+    inVorstufe || sitzung.meister ? null : erkenneDenkfehler(aufgabe, sitzung.eingabe);
+
   const kasten = el(
     "div",
     { class: "rueckmeldung rueckmeldung-falsch", role: "status", tabindex: "-1" },
@@ -1036,6 +1042,14 @@ function rueckmeldung(ziel: HTMLElement, sitzung: Sitzung, schritt: Schritt): HT
             : `Richtig ist: ${schritt.loesung}`,
       })
     ),
+    denkfehler
+      ? el(
+          "div",
+          { class: "eulen-frage" },
+          el("div", { class: "eulen-frage-eule" }, svgBild(euleSvg("mutmacht"), "")),
+          el("p", { text: eulenSatz(aufgabe, denkfehler) })
+        )
+      : null,
     schritt.erklaerung ? el("p", { class: "rueckmeldung-weg", text: schritt.erklaerung }) : null,
     el("button", {
       class: "knopf knopf-gross",
@@ -1161,6 +1175,9 @@ function pruefe(ziel: HTMLElement, sitzung: Sitzung, antwort: string): void {
   }
 
   sitzung.ergebnisse.push(richtig);
+  const stand = ladeFortschritt();
+  bucheDenkfehler(stand.denkfehler, eintrag.aufgabe, antwort, richtig);
+
   if (richtig) {
     sitzung.richtig++;
     sitzung.serie++;
@@ -1179,7 +1196,6 @@ function pruefe(ziel: HTMLElement, sitzung: Sitzung, antwort: string): void {
      * unbedenklich, weil `zeichneErgebnis()` den Stand am Ende ohnehin frisch
      * lädt.
      */
-    const stand = ladeFortschritt();
     const faellig = bucheRichtigeFuerSticker(stand, sitzung.meister);
     speichereFortschritt(stand);
     if (faellig) sitzung.stickerWahl = stickerAngebot(stand, mulberry32(zufallsSeed()));
@@ -1187,6 +1203,7 @@ function pruefe(ziel: HTMLElement, sitzung: Sitzung, antwort: string): void {
   } else {
     sitzung.serie = 0;
     sitzung.fehlerTypen.push(eintrag.aufgabe.typ);
+    speichereFortschritt(stand);
   }
   zeichne(ziel, sitzung);
 }

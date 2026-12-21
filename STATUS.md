@@ -12,11 +12,11 @@ grün – Code und Stand sind sauber (kein offener Fehler in den Quellen gefunde
 
 ## Aktuell
 
-Projekt ruht derzeit (kein Rang). Keine laufende Aufgabe.
+21.12.2026: „Die Eule versteht den Denkfehler“ (1.44.0) gebaut auf Zweig `worktree-denkfehler`, nicht auf `main`; Plan und Kriterien in `ROADMAP.md`.
 
 ## Wartet auf David
 
-Nichts gefunden. Keine offenen Entscheidungen in `ROADMAP.md`, `README.md` oder `CHANGELOG.md`.
+fertig: Denkfehler-Nachfrage der Eule auf dem Zweig; gebraucht: Wortlaut der Sätze und Freigabe zum Veröffentlichen (Empfehlung: freigeben, wenn der Ton passt).
 
 ## Blockiert
 

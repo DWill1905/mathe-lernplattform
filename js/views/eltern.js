@@ -3,6 +3,7 @@
  * Namen ändern und den Fortschritt zurücksetzen.
  */
 import { el } from "../dom.js";
+import { DENKFEHLER, DENKFEHLER_AB, ELTERN_SAETZE } from "../denkfehler.js";
 import { SCHWERPUNKT_AB, TEMPO_AB, muehsameTypen, schwerpunkte } from "../gamification.js";
 import { ladeFortschritt, setzeZurueck, speichereFortschritt } from "../state.js";
 import { eingerichtet, familienCode, gleicheAb, neuerFamilienCode, normalisiereCode, setzeFamilienCode, zuletztAbgeglichen, } from "../sync.js";
@@ -86,7 +87,7 @@ export const zeige = (ziel) => {
     }
     tabelle.appendChild(koerper);
     const uebersicht = el("section", { class: "karte" }, el("h2", { class: "abschnitt-titel", text: "Lernstand je Thema" }), el("div", { class: "tabelle-huelle" }, tabelle), el("details", {}, el("summary", { text: "Was wird in den Stufen geübt?" }), stufenErklaerung()));
-    ziel.replaceChildren(einleitung, uebersicht, fehlerkarte(fortschritt.fehler), tempokarte(fortschritt), abgleichKarte(ziel), einstellungen(fortschritt.name));
+    ziel.replaceChildren(einleitung, uebersicht, fehlerkarte(fortschritt.fehler), ...denkfehlerkarte(fortschritt.denkfehler), tempokarte(fortschritt), abgleichKarte(ziel), einstellungen(fortschritt.name));
 };
 function stufenWahl(id, aktuell) {
     const auswahl = el("select", { class: "auswahlfeld", "aria-label": "Stufe einstellen" });
@@ -136,6 +137,21 @@ function fehlerkarte(fehler) {
             "also den aktuellen Stand, nicht alle Fehler seit Beginn.",
     }), liste);
     return karte;
+}
+/** Erscheint erst, wenn ein Denkfehler mehrmals eindeutig erkannt wurde. */
+function denkfehlerkarte(bilanz) {
+    const befunde = DENKFEHLER.filter((art) => (bilanz[art] ?? 0) >= DENKFEHLER_AB);
+    if (befunde.length === 0)
+        return [];
+    const liste = el("ul", { class: "liste" });
+    for (const art of befunde)
+        liste.appendChild(el("li", { text: ELTERN_SAETZE[art] }));
+    return [
+        el("section", { class: "karte" }, el("h2", { class: "abschnitt-titel", text: "Was die Eule bemerkt hat" }), liste, el("p", {
+            class: "hinweis",
+            text: "Die Eule schließt das aus den falschen Ergebnissen – sicher ist es nicht. Richtige Antworten räumen den Hinweis wieder weg.",
+        })),
+    ];
 }
 /**
  * Die Flüssigkeits-Auswertung: Aufgabenarten, die richtig, aber auffällig

@@ -106,3 +106,25 @@ export function eulenSatz(aufgabe: Pick<Aufgabe, "typ" | "rechnung">, art: Denkf
       return `Kann es sein, dass du minus gerechnet hast? Hier steht aber plus: ${a} + ${b}.`;
   }
 }
+
+/**
+ * Schreibt die Denkfehler-Bilanz fort: Ein erkannter Fehler zählt hoch, eine
+ * richtige Antwort baut jede Art ab, die bei dieser Aufgabe möglich gewesen wäre.
+ */
+export function bucheDenkfehler(
+  bilanz: Record<string, number>,
+  aufgabe: Pick<Aufgabe, "typ" | "rechnung">,
+  antwort: string,
+  richtig: boolean
+): void {
+  if (!richtig) {
+    const art = erkenneDenkfehler(aufgabe, antwort);
+    if (art) bilanz[art] = (bilanz[art] ?? 0) + 1;
+    return;
+  }
+  for (const art of moeglicheDenkfehler(aufgabe)) {
+    const stand = (bilanz[art] ?? 0) - 1;
+    if (stand > 0) bilanz[art] = stand;
+    else delete bilanz[art];
+  }
+}

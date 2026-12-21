@@ -4,6 +4,18 @@ Alle nennenswerten Änderungen an der Mathe-Schule. Das Format orientiert sich
 an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen
 folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.44.0] – 2026-12-21
+
+### Hinzugefügt
+
+**Die Eule fragt nach dem Denkfehler.** Passt bei einer Plus- oder
+Minusaufgabe genau EINE typische Fehlerart zur falschen Zahl (Einer
+vertauscht, Zehner vergessen, um eins verzählt, plus statt minus und
+umgekehrt), fragt die Eule unter „Richtig ist“ nach: „Kann es sein, dass du
+5 − 3 gerechnet hast? …“. Passen zwei oder keine, bleibt alles wie bisher.
+Im Elternbereich steht der Befund ab dreimal in einem Satz; richtige Antworten
+bauen ihn ab. Im Rechenmeister und bei der Hilfsaufgabe fragt die Eule nicht.
+
 ## [1.43.0] – 2026-10-24
 
 ### Hinzugefügt

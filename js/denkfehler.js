@@ -85,3 +85,22 @@ export function eulenSatz(aufgabe, art) {
             return `Kann es sein, dass du minus gerechnet hast? Hier steht aber plus: ${a} + ${b}.`;
     }
 }
+/**
+ * Schreibt die Denkfehler-Bilanz fort: Ein erkannter Fehler zählt hoch, eine
+ * richtige Antwort baut jede Art ab, die bei dieser Aufgabe möglich gewesen wäre.
+ */
+export function bucheDenkfehler(bilanz, aufgabe, antwort, richtig) {
+    if (!richtig) {
+        const art = erkenneDenkfehler(aufgabe, antwort);
+        if (art)
+            bilanz[art] = (bilanz[art] ?? 0) + 1;
+        return;
+    }
+    for (const art of moeglicheDenkfehler(aufgabe)) {
+        const stand = (bilanz[art] ?? 0) - 1;
+        if (stand > 0)
+            bilanz[art] = stand;
+        else
+            delete bilanz[art];
+    }
+}

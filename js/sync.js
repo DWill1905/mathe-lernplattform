@@ -109,7 +109,7 @@ export function zuletztAbgeglichen() {
  * - **Gesammeltes** wächst nur: Punkte, Pferde, gelöste Puzzles, Erfolge,
  *   Sterne, beste Serien, gezählte Aufgaben. Hier gewinnt der größere Wert,
  *   und es kann nichts verloren gehen.
- * - **Der aktuelle Stand** beschreibt das Jetzt: Name, Streak, Fehler- und
+ * - **Der aktuelle Stand** beschreibt das Jetzt: Name, Streak, Fehler-, Denkfehler- und
  *   Tempo-Bilanz, zuletzt gestellte Aufgaben – und die **Stufe**. Hier gewinnt
  *   das Gerät, auf dem zuletzt geübt wurde.
  *
@@ -150,6 +150,7 @@ export function verschmelze(a, b) {
         letzterTag: frisch.letzterTag,
         verlauf: verschmelzeVerlauf(a.verlauf, b.verlauf),
         fehler: frisch.fehler,
+        denkfehler: frisch.denkfehler,
         tempo: frisch.tempo,
         meister: {
             besteTreffer: Math.max(a.meister.besteTreffer, b.meister.besteTreffer),

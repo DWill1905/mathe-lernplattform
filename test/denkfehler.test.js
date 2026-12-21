@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DENKFEHLER, erkenneDenkfehler, eulenSatz, moeglicheDenkfehler } from "../js/denkfehler.js";
+import { DENKFEHLER, bucheDenkfehler, erkenneDenkfehler, eulenSatz, moeglicheDenkfehler } from "../js/denkfehler.js";
 import { plusminus } from "../js/tasks/zahlen.js";
 import { mulberry32 } from "../js/random.js";
+import "./setup.js";
+import { pruefeFortschritt } from "../js/state.js";
+import { verschmelze } from "../js/sync.js";
 
 const aufgabe = (a, z, b) => ({ typ: "plusminus/mit-uebergang", rechnung: `${a} ${z} ${b} =` });
 
@@ -90,4 +93,26 @@ test("echte Aufgaben aus dem Generator werden gelesen", () => {
     [...gelesen].sort(),
     ["bis20", "mit-uebergang", "ohne-uebergang", "zehner", "zehner-dazu"].map((t) => `plusminus/${t}`)
   );
+});
+
+test("Bilanz: hoch beim erkannten Fehler, runter bei richtigen Antworten", () => {
+  const bilanz = {};
+  const a = aufgabe(43, "−", 15);
+  for (let i = 0; i < 3; i++) bucheDenkfehler(bilanz, a, "32", false);
+  bucheDenkfehler(bilanz, a, "99", false); // unklar: zählt nicht
+  assert.deepEqual(bilanz, { "einer-vertauscht": 3 });
+  bucheDenkfehler(bilanz, aufgabe(48, "−", 15), "33", true); // ohne Übergang: kein Abbau
+  assert.equal(bilanz["einer-vertauscht"], 3);
+  bucheDenkfehler(bilanz, a, "28", true);
+  assert.equal(bilanz["einer-vertauscht"], 2);
+});
+
+test("Spielstand: nur bekannte Arten mit sinnvoller Zahl überleben das Laden und den Abgleich", () => {
+  const geprueft = pruefeFortschritt({
+    denkfehler: { "um-eins": 4, "einer-vertauscht": -2, "<img>": 9, "plus-statt-minus": "7x" },
+  });
+  assert.deepEqual(geprueft.denkfehler, { "um-eins": 4 });
+  const alt = pruefeFortschritt({ letzterTag: "2026-01-01" });
+  const neu = { ...geprueft, letzterTag: "2026-12-21" };
+  assert.deepEqual(verschmelze(alt, neu).denkfehler, { "um-eins": 4 });
 });

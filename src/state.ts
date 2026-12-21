@@ -8,6 +8,7 @@
  * Anwendung dauerhaft lahmlegen.
  */
 
+import { DENKFEHLER } from "./denkfehler.js";
 import { RICHTIGE_PRO_STICKER, istStickerNummer } from "./sammelbild.js";
 import { THEMEN, istThemaId } from "./topics.js";
 import type { Fortschritt, Stufe, ThemaFortschritt, ThemaId } from "./types.js";
@@ -70,6 +71,7 @@ export function standardFortschritt(): Fortschritt {
     letzterTag: "",
     verlauf: [],
     fehler: {},
+    denkfehler: {},
     tempo: {},
     meister: { besteZeit: 0, besteTreffer: 0 },
     pferde: 0,
@@ -172,6 +174,14 @@ export function pruefeFortschritt(roh: unknown): Fortschritt {
 
   const tempo = tempoAus(daten["tempo"]);
 
+  // Nur bekannte Arten; alles andere in diesem Feld ist fremd.
+  const rohDenkfehler = (daten["denkfehler"] ?? {}) as Record<string, unknown>;
+  const denkfehler: Record<string, number> = {};
+  for (const art of DENKFEHLER) {
+    const anzahl = ganzeZahl(rohDenkfehler[art], 1, MAX_PUNKTE, 0);
+    if (anzahl > 0) denkfehler[art] = anzahl;
+  }
+
   const rohMeister = (daten["meister"] ?? {}) as Record<string, unknown>;
   const meister = {
     // Eine Bestzeit von über zwei Stunden ist keine – dann lieber „noch keine“.
@@ -188,6 +198,7 @@ export function pruefeFortschritt(roh: unknown): Fortschritt {
     letzterTag: istDatum(daten["letzterTag"]) ? daten["letzterTag"] : "",
     verlauf,
     fehler,
+    denkfehler,
     tempo,
     meister,
     /*

@@ -84,6 +84,9 @@ verwässern.
   legt seinen Grund in `{ fehler: … }`, `grund()` holt ihn heraus. Sonst stünde
   beim häufigsten Einrichtungsfehler nur `Server meldet 500` da – und wer kein
   Terminal zur Hand hat, käme nicht weiter.
+- `src/denkfehler.ts` – erkennt aus einer falschen Zahl den Denkfehler
+  (nur `a ± b` aus Plus & Minus) und liefert die Frage der Eule und den
+  Elternsatz. Ohne DOM-Zugriff.
 - `src/antwort.ts` – Vergleich von Antwort und Lösung, auch für selbst getippte
   Rechnungen. Ohne DOM-Zugriff, deshalb direkt testbar.
 - `src/bilder.ts` – farbige Illustrationen: ein Bild je Thema (die Navigation
@@ -420,6 +423,10 @@ verwässern.
   zurück nach `herzen`. Ohne den Spiegel setzt ein Gerät, das noch die alte
   Fassung im Vorrat hat, die Zahl beim nächsten Abgleich zurück. Beides
   entfällt frühestens zwei Versionen später.
+- **Die Eule fragt nach einem Denkfehler nur, wenn genau EINE Art zur Zahl
+  passt** (`src/denkfehler.ts`). Eine neue Art macht andere mehrdeutig – der
+  Test über den ganzen Zahlenraum in `test/denkfehler.test.js` rechnet die
+  Fehler unabhängig nach und muss sie mitbekommen. Der Satz bleibt eine Frage.
 - **Die Fehlerbilanz (`fortschritt.fehler`) ist ein SALDO, keine Gesamtzahl.**
   Falsche Antworten zählen hoch, richtige derselben Art wieder herunter. Wer
   eine neue Auswertung darauf baut, darf sie nicht als „Fehler seit Beginn“

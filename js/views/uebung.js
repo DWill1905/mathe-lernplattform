@@ -18,6 +18,7 @@ import { PUZZLE_TEILE, puzzleBild, puzzleStaende, waehleMotiv, } from "../bilder
 import { BONUS_JUBEL, JUBEL_ARTEN, raeumeJubel, waehleJubel, zeigeJubel } from "../jubel.js";
 import { normalisiere, rechnungPasst } from "../antwort.js";
 import { euleFuerQuote, euleSvg } from "../eule.js";
+import { bucheDenkfehler, erkenneDenkfehler, eulenSatz } from "../denkfehler.js";
 import { gleicheAb } from "../sync.js";
 import { ladeFortschritt, merkeGestellteAufgaben, speichereFortschritt } from "../state.js";
 import { STICKER_ANZAHL, sammelbild, stickerBild, sticker as stickerZu } from "../sammelbild.js";
@@ -721,6 +722,9 @@ function rueckmeldung(ziel, sitzung, schritt) {
             ? el("div", { class: "rueckmeldung rueckmeldung-pferd", role: "status" }, icon("pferd", "pferd"), el("span", { text: "Richtig! Ein Pferd für dich." }))
             : el("div", { class: "rueckmeldung rueckmeldung-richtig", role: "status" }, icon("haken", "rueckmeldung-symbol"), el("span", { text: "Richtig!" }));
     }
+    // Im Rechenmeister läuft die Uhr, bei der Hilfsaufgabe wird nicht nachgefragt.
+    const aufgabe = sitzung.eintraege[sitzung.index].aufgabe;
+    const denkfehler = inVorstufe || sitzung.meister ? null : erkenneDenkfehler(aufgabe, sitzung.eingabe);
     const kasten = el("div", { class: "rueckmeldung rueckmeldung-falsch", role: "status", tabindex: "-1" }, el("p", { class: "rueckmeldung-zeile" }, icon("gedanke", "rueckmeldung-symbol"), 
     // Bei der Mauer stünde hier eine nackte Zahlenliste. Die richtigen Werte
     // stehen dort schon IN den falsch gefüllten Steinen.
@@ -728,7 +732,9 @@ function rueckmeldung(ziel, sitzung, schritt) {
         text: schritt.antwortfeld.art === "mauer"
             ? "Schau dir die roten Steine an – dort steht die richtige Zahl."
             : `Richtig ist: ${schritt.loesung}`,
-    })), schritt.erklaerung ? el("p", { class: "rueckmeldung-weg", text: schritt.erklaerung }) : null, el("button", {
+    })), denkfehler
+        ? el("div", { class: "eulen-frage" }, el("div", { class: "eulen-frage-eule" }, svgBild(euleSvg("mutmacht"), "")), el("p", { text: eulenSatz(aufgabe, denkfehler) }))
+        : null, schritt.erklaerung ? el("p", { class: "rueckmeldung-weg", text: schritt.erklaerung }) : null, el("button", {
         class: "knopf knopf-gross",
         type: "button",
         text: inVorstufe ? "Weiter zur Aufgabe" : "Weiter",
@@ -818,6 +824,8 @@ function pruefe(ziel, sitzung, antwort) {
         return;
     }
     sitzung.ergebnisse.push(richtig);
+    const stand = ladeFortschritt();
+    bucheDenkfehler(stand.denkfehler, eintrag.aufgabe, antwort, richtig);
     if (richtig) {
         sitzung.richtig++;
         sitzung.serie++;
@@ -836,7 +844,6 @@ function pruefe(ziel, sitzung, antwort) {
          * unbedenklich, weil `zeichneErgebnis()` den Stand am Ende ohnehin frisch
          * lädt.
          */
-        const stand = ladeFortschritt();
         const faellig = bucheRichtigeFuerSticker(stand, sitzung.meister);
         speichereFortschritt(stand);
         if (faellig)
@@ -846,6 +853,7 @@ function pruefe(ziel, sitzung, antwort) {
     else {
         sitzung.serie = 0;
         sitzung.fehlerTypen.push(eintrag.aufgabe.typ);
+        speichereFortschritt(stand);
     }
     zeichne(ziel, sitzung);
 }

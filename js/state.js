@@ -7,6 +7,7 @@
  * manipulierter Wert (etwa Stufe 99 oder ein Text in einem Zahlenfeld) die
  * Anwendung dauerhaft lahmlegen.
  */
+import { DENKFEHLER } from "./denkfehler.js";
 import { RICHTIGE_PRO_STICKER, istStickerNummer } from "./sammelbild.js";
 import { THEMEN, istThemaId } from "./topics.js";
 const SCHLUESSEL = "mathe2:fortschritt";
@@ -63,6 +64,7 @@ export function standardFortschritt() {
         letzterTag: "",
         verlauf: [],
         fehler: {},
+        denkfehler: {},
         tempo: {},
         meister: { besteZeit: 0, besteTreffer: 0 },
         pferde: 0,
@@ -159,6 +161,14 @@ export function pruefeFortschritt(roh) {
             fehler[typ] = Math.min(MAX_PUNKTE, (fehler[typ] ?? 0) + anzahl);
     }
     const tempo = tempoAus(daten["tempo"]);
+    // Nur bekannte Arten; alles andere in diesem Feld ist fremd.
+    const rohDenkfehler = (daten["denkfehler"] ?? {});
+    const denkfehler = {};
+    for (const art of DENKFEHLER) {
+        const anzahl = ganzeZahl(rohDenkfehler[art], 1, MAX_PUNKTE, 0);
+        if (anzahl > 0)
+            denkfehler[art] = anzahl;
+    }
     const rohMeister = (daten["meister"] ?? {});
     const meister = {
         // Eine Bestzeit von über zwei Stunden ist keine – dann lieber „noch keine“.
@@ -174,6 +184,7 @@ export function pruefeFortschritt(roh) {
         letzterTag: istDatum(daten["letzterTag"]) ? daten["letzterTag"] : "",
         verlauf,
         fehler,
+        denkfehler,
         tempo,
         meister,
         /*

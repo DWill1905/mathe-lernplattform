@@ -865,6 +865,31 @@ body {
   font-size: 0.98rem;
 }
 
+/* Die Nachfrage der Eule nach einem erkannten Denkfehler. */
+.eulen-frage {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.eulen-frage p {
+  margin: 0;
+}
+
+.eulen-frage-eule {
+  flex: none;
+  width: 3.5rem;
+}
+
+.eulen-frage-eule .bild {
+  width: 100%;
+  margin: 0;
+}
+
 /* ------------------------------------------------------------- Ergebnis */
 
 .karte-ergebnis {
