@@ -1,0 +1,108 @@
+/**
+ * Erkennt aus einer falschen Zahl den Denkfehler dahinter. Rein, ohne DOM.
+ *
+ * Die Eule fragt nur dann nach, wenn GENAU EINE Fehlerart zur Zahl passt.
+ * Passen zwei (43 − 18 → 35: Einer vertauscht oder Zehner vergessen) oder
+ * keine, bleibt sie still – ein falscher Hinweis wäre schlimmer als keiner.
+ */
+import type { Aufgabe } from "./types.js";
+
+export const DENKFEHLER = [
+  "einer-vertauscht",
+  "zehner-vergessen",
+  "um-eins",
+  "plus-statt-minus",
+  "minus-statt-plus",
+] as const;
+
+export type Denkfehler = (typeof DENKFEHLER)[number];
+
+/** Ab so vielen Malen steht der Befund im Elternbereich. */
+export const DENKFEHLER_AB = 3;
+
+export const ELTERN_SAETZE: Readonly<Record<Denkfehler, string>> = {
+  "einer-vertauscht": "Bei den Einern wird beim Minusrechnen oft getauscht (5 − 3 statt 3 − 5).",
+  "zehner-vergessen": "Beim Rechnen über den Zehner geht ein Zehner verloren oder bleibt zu viel stehen.",
+  "um-eins": "Ergebnisse liegen oft genau um 1 daneben, vermutlich beim Zählen.",
+  "plus-statt-minus": "Bei Minusaufgaben wird manchmal plus gerechnet.",
+  "minus-statt-plus": "Bei Plusaufgaben wird manchmal minus gerechnet.",
+};
+
+interface Rechnung {
+  a: number;
+  plus: boolean;
+  b: number;
+}
+
+/** Nur `a + b =` und `a − b =` aus „Plus & Minus“ – alles andere bleibt außen vor. */
+function lies(aufgabe: Pick<Aufgabe, "typ" | "rechnung">): Rechnung | null {
+  if (!aufgabe.typ.startsWith("plusminus/")) return null;
+  const teile = /^(\d+) ([+−]) (\d+) =$/.exec(aufgabe.rechnung ?? "");
+  if (!teile) return null;
+  return { a: Number(teile[1]), plus: teile[2] === "+", b: Number(teile[3]) };
+}
+
+/** Die Zahl, die bei jeder hier möglichen Fehlerart herauskäme. */
+function fehlerzahlen({ a, plus, b }: Rechnung): Partial<Record<Denkfehler, number[]>> {
+  const richtig = plus ? a + b : a - b;
+  const einerA = a % 10;
+  const einerB = b % 10;
+  const uebergang = plus ? einerA + einerB >= 10 : einerA < einerB;
+  const zahlen: Partial<Record<Denkfehler, number[]>> = {
+    "um-eins": [richtig - 1, richtig + 1],
+  };
+  if (uebergang) {
+    zahlen["zehner-vergessen"] = [plus ? richtig - 10 : richtig + 10];
+    if (!plus) {
+      zahlen["einer-vertauscht"] = [(Math.floor(a / 10) - Math.floor(b / 10)) * 10 + (einerB - einerA)];
+    }
+  }
+  if (plus) {
+    if (a >= b) zahlen["minus-statt-plus"] = [a - b];
+  } else {
+    zahlen["plus-statt-minus"] = [a + b];
+  }
+  return zahlen;
+}
+
+/** Welche Fehlerarten bei dieser Aufgabe überhaupt vorkommen können. */
+export function moeglicheDenkfehler(aufgabe: Pick<Aufgabe, "typ" | "rechnung">): Denkfehler[] {
+  const rechnung = lies(aufgabe);
+  return rechnung ? (Object.keys(fehlerzahlen(rechnung)) as Denkfehler[]) : [];
+}
+
+/** Die eine passende Fehlerart zur Antwort, sonst `null`. */
+export function erkenneDenkfehler(
+  aufgabe: Pick<Aufgabe, "typ" | "rechnung">,
+  antwort: string
+): Denkfehler | null {
+  const rechnung = lies(aufgabe);
+  if (!rechnung || !/^\d+$/.test(antwort.trim())) return null;
+  const zahl = Number(antwort);
+  const richtig = rechnung.plus ? rechnung.a + rechnung.b : rechnung.a - rechnung.b;
+  if (zahl === richtig) return null;
+  const zahlen = fehlerzahlen(rechnung);
+  const passend = moeglicheDenkfehler(aufgabe).filter((art) => zahlen[art]!.includes(zahl));
+  return passend.length === 1 ? passend[0]! : null;
+}
+
+/** Die Frage der Eule. Die Aufgabe muss zur erkannten Art passen. */
+export function eulenSatz(aufgabe: Pick<Aufgabe, "typ" | "rechnung">, art: Denkfehler): string {
+  const { a, plus, b } = lies(aufgabe)!;
+  const einerA = a % 10;
+  const einerB = b % 10;
+  switch (art) {
+    case "einer-vertauscht":
+      return `Kann es sein, dass du ${einerB} − ${einerA} gerechnet hast? Bei den Einern steht aber ${einerA} − ${einerB}. Dafür brauchst du einen Zehner.`;
+    case "zehner-vergessen":
+      return plus
+        ? `Kann es sein, dass dir ein Zehner fehlt? ${einerA} + ${einerB} = ${einerA + einerB}, da steckt noch ein Zehner drin.`
+        : `Kann es sein, dass du einen Zehner zu viel hast? Für ${einerA} − ${einerB} brauchst du einen Zehner. Der ist dann weg.`;
+    case "um-eins":
+      return "Ganz knapp! Kann es sein, dass du dich um 1 verzählt hast?";
+    case "plus-statt-minus":
+      return `Kann es sein, dass du plus gerechnet hast? Hier steht aber minus: ${a} − ${b}.`;
+    case "minus-statt-plus":
+      return `Kann es sein, dass du minus gerechnet hast? Hier steht aber plus: ${a} + ${b}.`;
+  }
+}

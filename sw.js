@@ -29,6 +29,7 @@ const KERN = [
   "./js/antwort.js",
   "./js/app.js",
   "./js/bilder.js",
+  "./js/denkfehler.js",
   "./js/dom.js",
   "./js/eule.js",
   "./js/figures.js",

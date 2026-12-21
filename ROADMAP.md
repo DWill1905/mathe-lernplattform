@@ -3,6 +3,26 @@
 Offene Ideen, grob nach Nutzen sortiert. Maßgeblich bleibt das Übungsheft der
 2. Klasse (siehe `CLAUDE.md`, Abschnitt „Schwerpunkt“).
 
+## In Arbeit: Die Eule versteht den Denkfehler (Davids Auswahl 21.12.2026)
+
+Zweig `worktree-denkfehler`, NICHT auf `main` (Pages ginge sofort online).
+Abnahmekriterien:
+
+- [ ] Plus & Minus, `a ± b`: 43 − 15 mit Antwort 32 → die Eule fragt nach genau
+      diesem Fehler; „Richtig ist“ und Rechenweg bleiben stehen.
+- [ ] Ein Satz erscheint nur, wenn genau EINE Fehlerart zur Zahl passt, sonst
+      sieht die Rückmeldung aus wie bisher. Test über den ganzen Zahlenraum.
+- [ ] Jede Rechnung im Satz stimmt (Test über den ganzen Zahlenraum).
+- [ ] Ton: Frage, kurz (höchstens drei kurze Sätze), kein „falsch“, kein Vorwurf;
+      Wortlaut von David freigegeben.
+- [ ] Gestaltung: auf 375 × 667 hell und dunkel lesbar, Eule neben dem Satz,
+      „Weiter“ ohne Suchen erreichbar.
+- [ ] Elternbereich: ein Satz je Befund, erst ab 3-mal; richtige Antworten
+      bauen den Zähler ab.
+- [ ] Rechenmeister und Hilfsaufgabe: kein Satz beim Kind.
+- [ ] Alles bleibt im Spielstand auf dem Gerät (Abgleich nur wie der Rest des
+      Stands); ungeprüfte Werte werden beim Laden verworfen.
+
 ## Empfohlene Reihenfolge für die nächste Runde
 
 1. **Urkunde zum Ausdrucken** nach einem Rechenmeister-Lauf, wie im Lernheft.
