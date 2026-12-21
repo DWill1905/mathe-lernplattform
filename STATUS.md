@@ -4,11 +4,11 @@ Ergänzt, nicht ersetzt: Plan bleibt `ROADMAP.md`, Historie `CHANGELOG.md`, Proj
 
 ## Ampel
 
-grün – Code und Stand sind sauber (kein offener Fehler in den Quellen gefunden), aber keine Arbeit seit 24.10.2026 (`git log -1`, Commit f64afcd). Tests und CI nicht geprüft.
+grün – 1.44.0 liegt fertig auf Zweig `worktree-denkfehler`, Tests dort grün (21.12.2026); `main` steht auf 1.43.0.
 
 ## Stand
 
-20.12.2026 (Version 1.43.0, `package.json`)
+21.12.2026 (Zweig: 1.44.0, `main`: 1.43.0)
 
 ## Aktuell
 

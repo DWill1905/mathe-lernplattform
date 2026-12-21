@@ -5,14 +5,6 @@
  */
 
 /** Groß-/Kleinschreibung und Leerzeichen entscheiden nie über richtig/falsch. */
-/**
- * Schützt die Leerzeichen innerhalb einer Rechnung, damit „60 − 1 = 59“ am
- * Handy nicht über zwei Zeilen läuft.
- */
-export function haltZusammen(text: string): string {
-  return text.replace(/(\d) ([+−·:=]) (?=\d)/g, "$1\u00a0$2\u00a0");
-}
-
 export function normalisiere(wert: string): string {
   return wert.trim().replace(/\s+/g, " ").toLowerCase();
 }
@@ -42,4 +34,12 @@ function glatt(wert: string): string {
     .replace(/\s+/g, "")
     .replace(/[-–—]/g, "−")
     .replace(/[*x×]/gi, "·");
+}
+
+/**
+ * Schützt die Leerzeichen innerhalb einer Rechnung, damit „60 − 1 = 59“ am
+ * Handy nicht über zwei Zeilen läuft.
+ */
+export function haltZusammen(text: string): string {
+  return text.replace(/(\d) ([+−·:=]) (?=\d)/g, "$1\u00a0$2\u00a0");
 }

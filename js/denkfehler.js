@@ -51,8 +51,8 @@ function fehlerzahlen({ a, plus, b }) {
         }
     }
     if (plus) {
-        if (a >= b)
-            zahlen["minus-statt-plus"] = [a - b];
+        // Ist die erste Zahl kleiner, zieht ein Kind sie von der zweiten ab.
+        zahlen["minus-statt-plus"] = [Math.abs(a - b)];
     }
     else {
         zahlen["plus-statt-minus"] = [a + b];

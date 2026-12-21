@@ -21,7 +21,7 @@ function kindRechnet(a, z, b) {
     falsch.push(["zehner-vergessen", (za - zb) * 10 + (10 + ea - eb)]);
     falsch.push(["einer-vertauscht", (za - zb) * 10 + (eb - ea)]);
   }
-  if (plus && a >= b) falsch.push(["minus-statt-plus", a - b]);
+  if (plus) falsch.push(["minus-statt-plus", Math.abs(a - b)]);
   if (!plus) falsch.push(["plus-statt-minus", a + b]);
   return { richtig, falsch };
 }
@@ -77,6 +77,8 @@ test("Beispiele aus der Idee", () => {
   assert.equal(erkenneDenkfehler(aufgabe(43, "−", 15), "32"), "einer-vertauscht");
   // Zwei Erklärungen möglich (vertauscht oder Zehner vergessen): still.
   assert.equal(erkenneDenkfehler(aufgabe(43, "−", 18), "35"), null);
+  // 8 − 5 oder Zehner vergessen: auch das ist zweideutig.
+  assert.equal(erkenneDenkfehler(aufgabe(5, "+", 8), "3"), null);
 });
 
 test("andere Aufgaben und Antworten bleiben unberührt", () => {

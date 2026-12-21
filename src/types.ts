@@ -126,8 +126,8 @@ export interface Fortschritt {
   /** Aufgabentyp → Anzahl Fehler, für den Elternbereich. */
   fehler: Record<string, number>;
   /**
-   * Denkfehler-Art → wie oft die Eule sie eindeutig erkannt hat
-   * (`denkfehler.ts`). Ein Saldo wie `fehler`: Richtige Antworten bauen ihn ab.
+   * Denkfehler-Art → Punkte (`denkfehler.ts`): 3 je eindeutig erkanntem
+   * Fehler, richtige Antworten bauen sie ab. Keine Anzahl von Malen.
    */
   denkfehler: Record<string, number>;
   /**
