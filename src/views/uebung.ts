@@ -41,7 +41,7 @@ import { euleFuerQuote, euleSvg } from "../eule.js";
 import { bucheDenkfehler, frageDerEule } from "../denkfehler.js";
 import { sprungbild } from "../figures.js";
 import { haengeUrkundeAn, raeumeUrkunde } from "./urkunde.js";
-import { sprungwegFuer } from "../sprungweg.js";
+import { sprungText, sprungwegFuer } from "../sprungweg.js";
 import { gleicheAb } from "../sync.js";
 import { ladeFortschritt, merkeGestellteAufgaben, speichereFortschritt } from "../state.js";
 import { STICKER_ANZAHL, sammelbild, stickerBild, sticker as stickerZu } from "../sammelbild.js";
@@ -988,8 +988,8 @@ function rechenwegAnzeige(aufgabe: Aufgabe, schritt: Schritt): HTMLElement | nul
   if (!schritt.erklaerung) return null;
   const weg = sprungwegFuer(aufgabe);
   if (!weg) return el("p", { class: "rueckmeldung-weg", text: haltZusammen(schritt.erklaerung) });
-  // Für Screenreader bleibt der Satz als Beschreibung am Bild.
-  const bild = svgBild(sprungbild(weg.start, weg.zeichen, weg.spruenge), schritt.erklaerung);
+  // Für Screenreader steht jeder Sprung als Rechnung in der Beschreibung.
+  const bild = svgBild(sprungbild(weg.start, weg.zeichen, weg.spruenge), sprungText(weg));
   bild.classList.add("sprungbild");
   return bild;
 }

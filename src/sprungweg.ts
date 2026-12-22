@@ -33,5 +33,25 @@ export function sprungwegFuer(aufgabe: Aufgabe): Sprungweg | null {
   if (!aufgabe.typ.startsWith("plusminus/")) return null;
   const teile = /^(\d+) ([+−]) (\d+) =$/.exec(aufgabe.rechnung ?? "");
   if (!teile) return null;
-  return sprungweg(Number(teile[1]), Number(teile[3]), teile[2] as "+" | "−");
+  const [a, b, zeichen] = [Number(teile[1]), Number(teile[3]), teile[2] as "+" | "−"];
+  return aufgabe.typ === "plusminus/bis20" ? ueberDieZehn(a, b, zeichen) : sprungweg(a, b, zeichen);
+}
+
+/**
+ * Bis 20 hält der Rechenweg-Satz nur an der nächsten Zehnerzahl an, auch bei
+ * zweistelligem zweiten Summanden (2 + 16 = 2 + 8 + 8). Das Bild folgt ihm.
+ */
+function ueberDieZehn(a: number, b: number, zeichen: "+" | "−"): Sprungweg | null {
+  const plus = zeichen === "+";
+  const zehner = (plus ? Math.ceil(a / 10) : Math.floor(a / 10)) * 10;
+  const bis = Math.abs(zehner - a);
+  return bis > 0 && b > bis ? { start: a, zeichen, spruenge: [bis, b - bis] } : null;
+}
+
+/** Die Sprünge als Satz – die Beschreibung des Bildes für Screenreader. */
+export function sprungText({ start, zeichen, spruenge }: Sprungweg): string {
+  let stand = start;
+  return spruenge
+    .map((weite) => `${stand} ${zeichen} ${weite} = ${(stand += zeichen === "+" ? weite : -weite)}`)
+    .join(", dann ");
 }

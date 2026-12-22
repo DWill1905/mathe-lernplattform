@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sprungweg, sprungwegFuer } from "../js/sprungweg.js";
+import { sprungText, sprungweg, sprungwegFuer } from "../js/sprungweg.js";
 import { sprungbild } from "../js/figures.js";
 import { plusminus } from "../js/tasks/zahlen.js";
 import { mulberry32 } from "../js/random.js";
@@ -72,4 +72,24 @@ test("Erzeugte Übergangsaufgaben bekommen alle ein Bild mit ihrer Lösung", () 
     gesehen++;
   }
   assert.ok(gesehen > 100);
+});
+
+test("Bis 20: Bild genau dann, wenn der Satz an der Zehnerzahl anhält, mit denselben Schritten", () => {
+  const rng = mulberry32(11);
+  let mit = 0;
+  for (let i = 0; i < 20000; i++) {
+    const aufgabe = plusminus(rng, 1);
+    if (aufgabe.typ !== "plusminus/bis20") continue;
+    const weg = sprungwegFuer(aufgabe);
+    assert.equal(!!weg, aufgabe.erklaerung.startsWith("Erst bis"), aufgabe.rechnung);
+    if (!weg) continue;
+    mit++;
+    const schritte = aufgabe.erklaerung.match(/\d+ [+−] \d+ = \d+/g);
+    assert.equal(sprungText(weg), schritte.join(", dann "), aufgabe.rechnung);
+  }
+  assert.ok(mit > 1000);
+});
+
+test("Die Bildbeschreibung nennt jeden Zwischenhalt", () => {
+  assert.equal(sprungText(sprungweg(20, 13, "−")), "20 − 10 = 10, dann 10 − 3 = 7");
 });
