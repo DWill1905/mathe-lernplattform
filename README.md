@@ -82,7 +82,9 @@ von Hand setzen.
   vollständig.
 - **Rechenmeister**: 20 Aufgaben gegen die Uhr aus Plus/Minus, Rechentricks,
   Aufgabenfamilien und Zahlenmauern – mit Stoppuhr und gespeicherter
-  Bestleistung.
+  Bestleistung. Danach gibt es auf Wunsch eine Urkunde zum Ausdrucken (A4).
+- **Rechenweg als Bild**: Geht Plus oder Minus über den Zehner, zeigen nach
+  einem Fehler Sprünge am Rechenstrich den Weg.
 - **Punkte, Level, Sterne, Tagesserie und sechzehn Abzeichen** als Motivation.
 - **Die Zahleneule als Begleiterin**: Sie winkt auf der Startseite, feiert auf
   der Ergebnisseite (oder macht nach einer schwachen Runde Mut – nie strafend),

@@ -20,6 +20,7 @@ import { haltZusammen, normalisiere, rechnungPasst } from "../antwort.js";
 import { euleFuerQuote, euleSvg } from "../eule.js";
 import { bucheDenkfehler, frageDerEule } from "../denkfehler.js";
 import { sprungbild } from "../figures.js";
+import { haengeUrkundeAn, raeumeUrkunde } from "./urkunde.js";
 import { sprungwegFuer } from "../sprungweg.js";
 import { gleicheAb } from "../sync.js";
 import { ladeFortschritt, merkeGestellteAufgaben, speichereFortschritt } from "../state.js";
@@ -53,6 +54,7 @@ let timer = null;
 let uhrTakt = null;
 let tastatur = null;
 function aufraeumen() {
+    raeumeUrkunde();
     if (timer !== null) {
         clearTimeout(timer);
         timer = null;
@@ -985,7 +987,24 @@ function zeichneErgebnis(ziel, sitzung) {
             continue;
         karte.appendChild(el("div", { class: "erfolg-neu" }, icon(erfolg.symbol, "erfolg-symbol"), el("span", {}, el("strong", { text: `Neues Abzeichen: ${erfolg.titel}` }), el("br"), erfolg.text)));
     }
-    karte.appendChild(el("div", { class: "ergebnis-knoepfe" }, el("button", {
+    // Nie eine Urkunde über null Richtige.
+    const urkunde = sitzung.meister && ergebnis.richtig > 0;
+    if (urkunde) {
+        haengeUrkundeAn({
+            name: fortschritt.name,
+            richtig: ergebnis.richtig,
+            gesamt: ergebnis.gesamt,
+            sekunden,
+            datum: new Date(),
+        });
+    }
+    karte.appendChild(el("div", { class: "ergebnis-knoepfe" }, urkunde &&
+        el("button", {
+            class: "knopf knopf-gross",
+            type: "button",
+            text: "Urkunde drucken",
+            onclick: () => window.print(),
+        }), el("button", {
         class: "knopf knopf-gross knopf-haupt",
         type: "button",
         text: sitzung.puzzle ? "Neues Puzzle" : "Nochmal üben",

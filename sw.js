@@ -61,6 +61,7 @@ const KERN = [
   "./js/views/sammelbild.js",
   "./js/views/start.js",
   "./js/views/uebung.js",
+  "./js/views/urkunde.js",
   "./manifest.webmanifest",
   "./style.css",
 ];

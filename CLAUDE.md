@@ -87,6 +87,10 @@ verwässern.
 - `src/denkfehler.ts` – erkennt aus einer falschen Zahl den Denkfehler
   (nur `a ± b` aus Plus & Minus) und liefert die Frage der Eule und den
   Elternsatz. Ohne DOM-Zugriff.
+- `src/sprungweg.ts` – die Sprünge für Plus/Minus mit Zehnerübergang; das Bild
+  dazu ist `sprungbild()` in `figures.ts` (bewusst nicht maßstäblich).
+- `src/views/urkunde.ts` – die Urkunde hängt unsichtbar am `<body>` und
+  erscheint nur im Druck; `aufraeumen()` nimmt sie wieder weg.
 - `src/antwort.ts` – Vergleich von Antwort und Lösung, auch für selbst getippte
   Rechnungen. Ohne DOM-Zugriff, deshalb direkt testbar.
 - `src/bilder.ts` – farbige Illustrationen: ein Bild je Thema (die Navigation

@@ -12,11 +12,11 @@ grün – 1.44.0 ist veröffentlicht; Tests (312), CI und Pages-Lauf grün (22.1
 
 ## Aktuell
 
-Keine laufende Aufgabe. 22.12.2026: „Die Eule versteht den Denkfehler“ (1.44.0, Commit 4d4ed3e) veröffentlicht und auf der Seite geprüft.
+1.45.0 liegt fertig auf dem Zweig `worktree-urkunde-rechenweg` (Sprungbild, Urkunde), NICHT auf `main` (`main` geht sofort online). Entwürfe: `.claude/worktrees/urkunde-rechenweg/.tmp/*.png` (nicht im Git).
 
 ## Wartet auf David
 
-Nichts.
+fertig: 1.45.0 auf dem Zweig, gebraucht: Freigabe zum Veröffentlichen (Merge nach `main`). Empfehlung: freigeben.
 
 ## Blockiert
 
@@ -29,4 +29,4 @@ Nichts.
 
 ## Nächster Schritt
 
-Keiner, solange das Projekt ruht. Bei Wiederaufnahme gilt in `ROADMAP.md` der Abschnitt „Empfohlene Reihenfolge für die nächste Runde“: 1. Urkunde zum Ausdrucken, 2. Halbschriftliche Rechenwege, 3. Mehrere Profile.
+Nach Davids Freigabe: Zweig per Fast-Forward nach `main`, Pages prüfen. Danach laut `ROADMAP.md`: Mehrere Profile.

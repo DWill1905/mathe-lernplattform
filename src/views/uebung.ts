@@ -40,6 +40,7 @@ import { haltZusammen, normalisiere, rechnungPasst } from "../antwort.js";
 import { euleFuerQuote, euleSvg } from "../eule.js";
 import { bucheDenkfehler, frageDerEule } from "../denkfehler.js";
 import { sprungbild } from "../figures.js";
+import { haengeUrkundeAn, raeumeUrkunde } from "./urkunde.js";
 import { sprungwegFuer } from "../sprungweg.js";
 import { gleicheAb } from "../sync.js";
 import { ladeFortschritt, merkeGestellteAufgaben, speichereFortschritt } from "../state.js";
@@ -153,6 +154,7 @@ let uhrTakt: number | null = null;
 let tastatur: ((ereignis: KeyboardEvent) => void) | null = null;
 
 function aufraeumen(): void {
+  raeumeUrkunde();
   if (timer !== null) {
     clearTimeout(timer);
     timer = null;
@@ -1386,10 +1388,29 @@ function zeichneErgebnis(ziel: HTMLElement, sitzung: Sitzung): void {
     );
   }
 
+  // Nie eine Urkunde über null Richtige.
+  const urkunde = sitzung.meister && ergebnis.richtig > 0;
+  if (urkunde) {
+    haengeUrkundeAn({
+      name: fortschritt.name,
+      richtig: ergebnis.richtig,
+      gesamt: ergebnis.gesamt,
+      sekunden,
+      datum: new Date(),
+    });
+  }
+
   karte.appendChild(
     el(
       "div",
       { class: "ergebnis-knoepfe" },
+      urkunde &&
+        el("button", {
+          class: "knopf knopf-gross",
+          type: "button",
+          text: "Urkunde drucken",
+          onclick: () => window.print(),
+        }),
       el("button", {
         class: "knopf knopf-gross knopf-haupt",
         type: "button",

@@ -4099,3 +4099,114 @@ body.uebung-laeuft .karte-aufgabe > .knopf-tipp {
   max-width: 360px;
   margin: 0 auto 0.6rem;
 }
+
+/* ------------------------------------------------------------- Urkunde */
+
+/* Nur zum Drucken da (siehe views/urkunde.ts). */
+.urkunde {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body.hat-urkunde {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  body.hat-urkunde > *:not(.urkunde) {
+    display: none !important;
+  }
+
+  .urkunde {
+    display: block;
+    /* Feste Farben: Auch aus dem Dunkelmodus kommt ein weißes Blatt. */
+    color: #1f1747;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: avoid;
+  }
+
+  /* 250 mm passen auf A4 wie auf US Letter auf EINE Seite. */
+  .urkunde-rahmen {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 250mm;
+    padding: 16mm 12mm 12mm;
+    border: 1.5mm double #6d28d9;
+    border-radius: 6mm;
+    text-align: center;
+  }
+
+  .urkunde p {
+    margin: 0;
+  }
+
+  .urkunde-titel {
+    font-size: 54pt;
+    font-weight: 800;
+    color: #6d28d9;
+  }
+
+  .urkunde-art {
+    font-size: 26pt;
+    font-weight: 700;
+  }
+
+  .urkunde-eule {
+    width: 65mm;
+    margin: 10mm 0;
+  }
+
+  .urkunde-eule .bild {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+
+  .urkunde .urkunde-name {
+    min-width: 110mm;
+    min-height: 1.4em;
+    margin-bottom: 8mm;
+    font-size: 36pt;
+    font-weight: 800;
+  }
+
+  .urkunde-leer {
+    border-bottom: 0.5mm solid #1f1747;
+  }
+
+  .urkunde-satz {
+    font-size: 22pt;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .urkunde .urkunde-zeit {
+    margin-top: 5mm;
+    font-size: 16pt;
+  }
+
+  .urkunde-fuss {
+    display: flex;
+    justify-content: space-between;
+    align-self: stretch;
+    margin-top: auto;
+  }
+
+  .urkunde .urkunde-zeile {
+    width: 65mm;
+    padding-top: 2mm;
+    border-top: 0.3mm solid #1f1747;
+    font-size: 13pt;
+  }
+}

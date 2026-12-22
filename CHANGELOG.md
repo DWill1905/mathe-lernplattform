@@ -4,6 +4,14 @@ Alle nennenswerten Änderungen an der Mathe-Schule. Das Format orientiert sich
 an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen
 folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## 1.45.0 – 2026-12-22
+
+- Plus und Minus mit Zehnerübergang: Nach einer falschen Antwort zeigt ein
+  Rechenstrich die Sprünge (erst die Zehner, dann bis zum Zehner, dann der
+  Rest) statt nur des Satzes. Der Satz bleibt als Bildbeschreibung.
+- Rechenmeister: „Urkunde drucken“ nach einem Lauf mit mindestens einer
+  richtigen Aufgabe – eine A4-Seite, Name nur vom Gerät.
+
 ## [1.44.0] – 2026-12-21
 
 ### Hinzugefügt

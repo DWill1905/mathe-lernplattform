@@ -23,38 +23,35 @@ Abnahmekriterien:
 - [x] Alles bleibt im Spielstand auf dem Gerät (Abgleich nur wie der Rest des
       Stands); ungeprüfte Werte werden beim Laden verworfen.
 
-## In Arbeit: Sprungbild und Urkunde (Auftrag 22.12.2026, Zweig `worktree-urkunde-rechenweg`)
+## Fertig auf dem Zweig: Sprungbild und Urkunde (Auftrag 22.12.2026, Zweig `worktree-urkunde-rechenweg`)
 
 Abnahmekriterien Sprungbild (Rechenweg am Rechenstrich):
 
-- [ ] Plus & Minus, `a ± b` mit Zehnerübergang: nach falscher Antwort Bild statt
+- [x] Plus & Minus, `a ± b` mit Zehnerübergang: nach falscher Antwort Bild statt
       Satz; ohne Übergang bleibt der Satz. Sprünge: erst die Zehner, dann bis
       zum Zehner, dann der Rest (wie der bisherige Satz).
-- [ ] Test über alle Aufgaben bis 100: jeder Sprung stimmt, die Sprünge ergeben
+- [x] Test über alle Aufgaben bis 100: jeder Sprung stimmt, die Sprünge ergeben
       `b`, das Ende ist das Ergebnis, der Zwischenhalt ist ein voller Zehner.
-- [ ] Gestaltung: Plus läuft nach rechts, Minus nach links; Ergebnis
+- [x] Gestaltung: Plus läuft nach rechts, Minus nach links; Ergebnis
       hervorgehoben; an jedem Bogen die Sprungweite; hell und dunkel lesbar.
-- [ ] Kind 2. Klasse: höchstens drei Bögen, nur Zahlen und +/−, keine Wörter;
+- [x] Kind 2. Klasse: höchstens drei Bögen, nur Zahlen und +/−, keine Wörter;
       Zahlen am Bildschirm mindestens 16 px groß.
-- [ ] 375 × 667: „Richtig ist“, Eulenfrage, Bild und „Weiter“ zugleich sichtbar.
+- [x] 375 × 667: „Richtig ist“, Eulenfrage, Bild und „Weiter“ zugleich sichtbar.
 
 Abnahmekriterien Urkunde:
 
-- [ ] Nach einem Rechenmeister-Lauf mit mindestens einer richtigen Aufgabe gibt
+- [x] Nach einem Rechenmeister-Lauf mit mindestens einer richtigen Aufgabe gibt
       es „Urkunde drucken“; sonst nicht (nie eine Urkunde über 0).
-- [ ] Genau eine A4-Seite hochkant, nur die Urkunde (keine Knöpfe, kein Menü),
+- [x] Genau eine A4-Seite hochkant, nur die Urkunde (keine Knöpfe, kein Menü),
       auch im Dunkelmodus weiß mit dunkler Schrift.
-- [ ] Inhalt: „Urkunde“, Name (ohne Namen: Schreiblinie), richtige von
+- [x] Inhalt: „Urkunde“, Name (ohne Namen: Schreiblinie), richtige von
       gerechneten Aufgaben, Zeit, Datum, Eule, Unterschriftlinie.
-- [ ] Kind 2. Klasse: ein kurzer Satz, große Schrift, kein Fachwort.
-- [ ] Der Name bleibt auf dem Gerät: kein Netzaufruf durch die Urkunde.
+- [x] Kind 2. Klasse: ein kurzer Satz, große Schrift, kein Fachwort.
+- [x] Der Name bleibt auf dem Gerät: kein Netzaufruf durch die Urkunde.
 
 ## Empfohlene Reihenfolge für die nächste Runde
 
-1. **Urkunde zum Ausdrucken** nach einem Rechenmeister-Lauf, wie im Lernheft.
-2. **Halbschriftliche Rechenwege anzeigen**: Bei Plus/Minus mit Zehnerübergang
-   die Zwischenschritte als Bild statt nur als Satz.
-3. **Mehrere Profile** auf einem Gerät (Geschwister), Umschalter im
+1. **Mehrere Profile** auf einem Gerät (Geschwister), Umschalter im
    Elternbereich.
 
 ## Zurückgestellt
