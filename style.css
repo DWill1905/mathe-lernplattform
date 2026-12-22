@@ -4134,14 +4134,17 @@ body.uebung-laeuft .karte-aufgabe > .knopf-tipp {
     break-inside: avoid;
   }
 
-  /* Füllt A4; auf kürzerem Papier (US Letter) deckelt die Seitenhöhe. */
+  /*
+   * Feste Höhe ohne `vh`: WebKit nimmt dafür beim Drucken nicht verlässlich die
+   * Seite. 5 + 250 mm passen auf A4 wie auf US Letter auf EINE Seite.
+   */
   .urkunde-rahmen {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 268mm;
-    max-height: calc(100vh - 2mm);
+    height: 250mm;
+    margin-top: 5mm;
     padding: 16mm 12mm 12mm;
     border: 1.5mm double #6d28d9;
     border-radius: 6mm;
