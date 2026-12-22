@@ -39,6 +39,8 @@ import { BONUS_JUBEL, JUBEL_ARTEN, raeumeJubel, waehleJubel, zeigeJubel } from "
 import { haltZusammen, normalisiere, rechnungPasst } from "../antwort.js";
 import { euleFuerQuote, euleSvg } from "../eule.js";
 import { bucheDenkfehler, frageDerEule } from "../denkfehler.js";
+import { sprungbild } from "../figures.js";
+import { sprungwegFuer } from "../sprungweg.js";
 import { gleicheAb } from "../sync.js";
 import { ladeFortschritt, merkeGestellteAufgaben, speichereFortschritt } from "../state.js";
 import { STICKER_ANZAHL, sammelbild, stickerBild, sticker as stickerZu } from "../sammelbild.js";
@@ -979,6 +981,17 @@ function mauerBereich(
 
 /* ---------------------------------------------------------- Rückmeldung */
 
+/** Mit Zehnerübergang als Sprungbild, sonst als Satz. */
+function rechenwegAnzeige(aufgabe: Aufgabe, schritt: Schritt): HTMLElement | null {
+  if (!schritt.erklaerung) return null;
+  const weg = sprungwegFuer(aufgabe);
+  if (!weg) return el("p", { class: "rueckmeldung-weg", text: haltZusammen(schritt.erklaerung) });
+  // Für Screenreader bleibt der Satz als Beschreibung am Bild.
+  const bild = svgBild(sprungbild(weg.start, weg.zeichen, weg.spruenge), schritt.erklaerung);
+  bild.classList.add("sprungbild");
+  return bild;
+}
+
 function rueckmeldung(ziel: HTMLElement, sitzung: Sitzung, schritt: Schritt): HTMLElement {
   const inVorstufe = sitzung.phase === "vorstufe";
 
@@ -1055,7 +1068,7 @@ function rueckmeldung(ziel: HTMLElement, sitzung: Sitzung, schritt: Schritt): HT
           el("p", { text: haltZusammen(frage) })
         )
       : null,
-    schritt.erklaerung ? el("p", { class: "rueckmeldung-weg", text: haltZusammen(schritt.erklaerung) }) : null,
+    rechenwegAnzeige(aufgabe, schritt),
     el("button", {
       class: "knopf knopf-gross",
       type: "button",

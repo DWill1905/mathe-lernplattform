@@ -773,3 +773,41 @@ export function formenreihe(namen, plaetze = namen.length) {
     });
     return gerahmt(Math.max(plaetze, namen.length) * (kaestchen + spalt) - spalt, kaestchen, teile);
 }
+/* ----------------------------------------------------------- Sprungbild */
+/**
+ * Rechenstrich mit Sprüngen. Die Abstände sind NICHT maßstäblich (wie im Heft):
+ * Ein Sprung um 1 wäre sonst nicht zu sehen. Plus läuft nach rechts, Minus
+ * nach links. 300 Einheiten breit, damit die Schrift auf dem Telefon etwa in
+ * Originalgröße steht.
+ */
+export function sprungbild(start, zeichen, spruenge) {
+    const rand = 26;
+    const y = 66;
+    const schritt = (300 - 2 * rand) / spruenge.length;
+    const stelle = (i) => (zeichen === "+" ? rand + i * schritt : 300 - rand - i * schritt);
+    const zahl = (x, wert, klasse) => `<text x="${r(x)}" y="${y + 28}" class="${klasse}" text-anchor="middle" font-size="22">${wert}</text>`;
+    const punkt = (x) => `<line x1="${r(x)}" y1="${y - 7}" x2="${r(x)}" y2="${y + 7}" class="fig-linie" stroke-width="3"/>`;
+    let stand = start;
+    let teile = `<line x1="8" y1="${y}" x2="292" y2="${y}" class="fig-linie" stroke-width="2.5"/>`;
+    teile += punkt(stelle(0)) + zahl(stelle(0), start, "fig-text");
+    spruenge.forEach((weite, i) => {
+        const von = stelle(i);
+        const nach = stelle(i + 1);
+        const mitte = (von + nach) / 2;
+        stand += zeichen === "+" ? weite : -weite;
+        teile +=
+            `<path d="M ${r(von)} ${y - 8} Q ${r(mitte)} ${y - 48} ${r(nach)} ${y - 8}" class="fig-linie" ` +
+                `fill="none" stroke-width="2.5"/>`;
+        // Pfeilspitze am Ende des Bogens, in Sprungrichtung geneigt.
+        const zurueck = nach > von ? -1 : 1;
+        teile +=
+            `<path d="M ${r(nach + zurueck * 11)} ${y - 10} L ${r(nach)} ${y - 8} L ${r(nach + zurueck * 3)} ${y - 19}" ` +
+                `class="fig-linie" fill="none" stroke-width="2.5"/>`;
+        teile +=
+            `<text x="${r(mitte)}" y="${y - 36}" class="fig-text" text-anchor="middle" ` +
+                `font-size="19">${zeichen}${weite}</text>`;
+        teile += punkt(nach);
+        teile += zahl(nach, stand, i === spruenge.length - 1 ? "fig-text-marke" : "fig-text");
+    });
+    return huelle(300, 102, teile);
+}

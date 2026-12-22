@@ -40,6 +40,7 @@ const KERN = [
   "./js/router.js",
   "./js/sammelbild.js",
   "./js/shell.js",
+  "./js/sprungweg.js",
   "./js/state.js",
   "./js/sync.js",
   "./js/tasks/analogie.js",

@@ -4092,3 +4092,10 @@ body.uebung-laeuft .karte-aufgabe > .knopf-tipp {
   gap: 0.6rem;
   margin: 0.6rem 0;
 }
+
+/* Der Rechenweg als Sprünge am Rechenstrich, in der Rückmeldung. */
+.rueckmeldung .bild.sprungbild {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 0.6rem;
+}
