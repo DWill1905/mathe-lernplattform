@@ -4,7 +4,7 @@ Ergänzt, nicht ersetzt: Plan bleibt `ROADMAP.md`, Historie `CHANGELOG.md`, Proj
 
 ## Ampel
 
-grün – 1.44.0 ist veröffentlicht; Tests (312), CI und Pages-Lauf grün (22.12.2026).
+grün – 1.45.0 fertig auf dem Zweig, Tests grün; live ist weiter 1.44.0.
 
 ## Stand
 
@@ -12,7 +12,7 @@ grün – 1.44.0 ist veröffentlicht; Tests (312), CI und Pages-Lauf grün (22.1
 
 ## Aktuell
 
-1.45.0 liegt fertig auf dem Zweig `worktree-urkunde-rechenweg` (Sprungbild, Urkunde), NICHT auf `main` (`main` geht sofort online). Entwürfe: `.claude/worktrees/urkunde-rechenweg/.tmp/*.png` (nicht im Git).
+1.45.0 liegt fertig auf dem Zweig `worktree-urkunde-rechenweg` (Sprungbild, Urkunde), NICHT auf `main` (`main` geht sofort online). Von Otto abgenommen (22.12.2026). Offen zum Probieren am Gerät: öffnet „Urkunde drucken“ auf dem iPad auch in der App vom Startbildschirm den Druckdialog? Bilder: `.claude/worktrees/urkunde-rechenweg/.tmp/entwurf-sprungbild.png`, `urkunden.png` (nicht im Git).
 
 ## Wartet auf David
 
