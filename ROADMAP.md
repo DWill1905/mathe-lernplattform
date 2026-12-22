@@ -45,7 +45,8 @@ Abnahmekriterien Urkunde:
 - [x] Genau eine A4-Seite hochkant, nur die Urkunde (keine Knöpfe, kein Menü),
       auch im Dunkelmodus weiß mit dunkler Schrift.
 - [x] Inhalt: „Urkunde“, Name (ohne Namen: Schreiblinie), richtige von
-      gerechneten Aufgaben, Zeit, Datum, Eule, Unterschriftlinie.
+      gerechneten Aufgaben, Zeit, Datum, Eule, Unterschriftlinie. Bis zur
+      Hälfte: „mitgemacht“, ohne „von 20“ und Zeit; alle richtig: eigener Satz.
 - [x] Kind 2. Klasse: ein kurzer Satz, große Schrift, kein Fachwort.
 - [x] Der Name bleibt auf dem Gerät: kein Netzaufruf durch die Urkunde.
 
