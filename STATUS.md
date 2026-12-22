@@ -4,19 +4,19 @@ Ergänzt, nicht ersetzt: Plan bleibt `ROADMAP.md`, Historie `CHANGELOG.md`, Proj
 
 ## Ampel
 
-grün – 1.44.0 liegt fertig auf Zweig `worktree-denkfehler`, Tests dort grün (21.12.2026); `main` steht auf 1.43.0.
+grün – 1.44.0 ist veröffentlicht; Tests (312), CI und Pages-Lauf grün (22.12.2026).
 
 ## Stand
 
-21.12.2026 (Zweig: 1.44.0, `main`: 1.43.0)
+22.12.2026 (`main`: 1.44.0, live auf https://dwill1905.github.io/mathe-lernplattform/)
 
 ## Aktuell
 
-21.12.2026: „Die Eule versteht den Denkfehler“ (1.44.0) gebaut auf Zweig `worktree-denkfehler`, nicht auf `main`; Plan und Kriterien in `ROADMAP.md`.
+Keine laufende Aufgabe. 22.12.2026: „Die Eule versteht den Denkfehler“ (1.44.0, Commit 4d4ed3e) veröffentlicht und auf der Seite geprüft.
 
 ## Wartet auf David
 
-fertig: Denkfehler-Nachfrage der Eule auf dem Zweig; gebraucht: Wortlaut der Sätze und Freigabe zum Veröffentlichen (Empfehlung: freigeben, wenn der Ton passt).
+Nichts.
 
 ## Blockiert
 
@@ -29,4 +29,4 @@ Nichts.
 
 ## Nächster Schritt
 
-Keiner, solange das Projekt ruht. Bei Wiederaufnahme ist die Reihenfolge in `ROADMAP.md`, Zeilen 6–12 maßgeblich: 1. Urkunde zum Ausdrucken, 2. Halbschriftliche Rechenwege, 3. Mehrere Profile.
+Keiner, solange das Projekt ruht. Bei Wiederaufnahme gilt in `ROADMAP.md` der Abschnitt „Empfohlene Reihenfolge für die nächste Runde“: 1. Urkunde zum Ausdrucken, 2. Halbschriftliche Rechenwege, 3. Mehrere Profile.

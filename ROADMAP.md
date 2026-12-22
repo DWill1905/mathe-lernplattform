@@ -3,9 +3,9 @@
 Offene Ideen, grob nach Nutzen sortiert. Maßgeblich bleibt das Übungsheft der
 2. Klasse (siehe `CLAUDE.md`, Abschnitt „Schwerpunkt“).
 
-## In Arbeit: Die Eule versteht den Denkfehler (Davids Auswahl 21.12.2026)
+## Erledigt: Die Eule versteht den Denkfehler (Davids Auswahl 21.12.2026)
 
-Zweig `worktree-denkfehler`, NICHT auf `main` (Pages ginge sofort online).
+Veröffentlicht am 22.12.2026 mit 1.44.0 (Davids Freigabe, Commit 4d4ed3e).
 Abnahmekriterien:
 
 - [x] Plus & Minus, `a ± b`: 43 − 15 mit Antwort 32 → die Eule fragt nach genau
@@ -13,7 +13,7 @@ Abnahmekriterien:
 - [x] Ein Satz erscheint nur, wenn genau EINE Fehlerart zur Zahl passt, sonst
       sieht die Rückmeldung aus wie bisher. Test über den ganzen Zahlenraum.
 - [x] Jede Rechnung im Satz stimmt (Test über den ganzen Zahlenraum).
-- [ ] Ton: Frage, kurz (höchstens drei kurze Sätze), kein „falsch“, kein Vorwurf;
+- [x] Ton: Frage, kurz (höchstens drei kurze Sätze), kein „falsch“, kein Vorwurf;
       Wortlaut von David freigegeben.
 - [x] Gestaltung: auf 375 × 667 hell und dunkel lesbar, Eule neben dem Satz,
       „Weiter“ ohne Suchen erreichbar.
